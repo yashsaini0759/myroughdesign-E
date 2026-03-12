@@ -1,0 +1,461 @@
+Complete Page Structure
+HTML
+LANDING PAGE STRUCTURE:
+│
+├─ NAVBAR (Sticky, Fixed)
+│
+├─ PROMOTIONAL BANNER (Animated)
+│  └─ "FLAT 25% OFF | Use Code: LFASHION25"
+│
+├─ HERO SECTION (Large, Carousel-Based)
+│  ├─ Slide 1: Birthday Sale / Seasonal Offer
+│  ├─ Slide 2: New Collection Launch
+│  ├─ Slide 3: Same-Day Delivery Promise
+│  └─ Navigation Dots + Auto-Scroll
+│
+├─ QUICK DISCOUNT BANNER SECTION
+│  └─ "Limited Time Flash Deals | 50-70% OFF"
+│  └─ Grid of 4 discount cards (time-based countdown)
+│
+├─ "TRENDING FOR YOU" SECTION
+│  └─ AI-Based trending products based on user search history
+│  └─ Horizontal scrollable grid (6-8 products)
+│  └─ "View All Trending" link
+│
+├─ CATEGORY CARDS SECTION
+│  └─ 6-8 Large Category Cards with images
+│  ├─ Men's Fashion
+│  ├─ Women's Fashion
+│  ├─ Kids Collection
+│  ├─ New Arrivals
+│  ├─ Premium Collection
+│  └─ Seasonal Wear
+│
+├─ "BEST SELLERS GRID" SECTION
+│  └─ 8-12 Best-selling products
+│  └─ 4-column grid (desktop), 2-column (tablet), 1-column (mobile)
+│
+├─ "FEATURED NEARBY RETAILERS" SECTION
+│  ├─ Map View showing nearby stores
+│  ├─ Store cards with distance, ratings, hours
+│  ├─ "Same-Day Delivery Available" badges
+│  └─ CTA: "Explore Nearby Stores"
+│
+├─ "CUSTOMER REVIEWS & TESTIMONIALS" SECTION
+│  ├─ Carousel of 5-star customer reviews
+│  ├─ Profile pics, names, ratings, text
+│  └─ "Read More Reviews" link
+│
+├─ "WHY SHOP WITH US?" SECTION (Trust Builders)
+│  ├─ Same-day delivery icon
+│  ├─ Verified sellers badge
+│  ├─ 30-day easy returns
+│  ├─ 100% authentic products
+│  └─ Secure payment icon
+│
+├─ NEWSLETTER SIGNUP SECTION
+│  └─ Email input + Subscribe CTA
+│
+└─ FOOTER
+   ├─ About, Help, Sell with Us
+   ├─ Customer Service, Returns, FAQ
+   ├─ Quick Links, Categories
+   ├─ Social Media Links
+   ├─ Payment Methods accepted
+   └─ Copyright & Legal Links
+PART 3: DETAILED DESIGN COMPONENTS
+3.1 TOP NAVBAR (SECTION 1)
+jsx
+// NAVBAR TOP SECTION
+┌─────────────────────────────────────────────────────────────┐
+│ [🏘️ Logo] [📍Deliver to Sector 12, Faridabad 121001] [▼]   │
+│ [☰ All] [Search: Try searching "T-shirts"] [🔍] [EN/हिंदी]  │
+│ [👤 Hello Yash] [Returns & Orders] [🛒 Cart (2)]           │
+└─────────────────────────────────────────────────────────────┘
+
+Key Features for Indian Users:
+✓ Location selector (State → City → Pincode)
+✓ Language toggle (English / हिंदी / Regional)
+✓ Account greeting with user's first name
+✓ Returns integration (Indians prefer easy returns)
+✓ Pincode-based delivery eligibility checker
+3.2 CATEGORY NAVBAR (SECTION 2)
+jsx
+┌───────────────────────────────────────────────────────────────────┐
+│ ☰ ALL | 👕 Men | 👗 Women | 👶 Kids | 🩳 Shorts | 🏃 Joggers   │
+│       | 👕 Tees | 👔 Polos | 🤝 Co-ords | ✈️ Travel | 🆕 New    │
+│       | 🎁 Seasonal | ⭐ BluCollection | 🔥 OFFERS               │
+└───────────────────────────────────────────────────────────────────┘
+
+Dropdown Menus on Hover:
+Men/
+├─ T-Shirts
+├─ Casual Shirts
+├─ Formal Wear
+├─ Joggers & Shorts
+├─ Hoodies & Jackets
+├─ Ethnic Wear
+└─ View All Men's
+
+Women/
+├─ T-Shirts & Tops
+├─ Casual Dresses
+├─ Kurtis & Ethnic Wear
+├─ Shorts & Trousers
+├─ Hoodies & Jackets
+└─ View All Women's
+3.3 HERO CAROUSEL SECTION
+jsx
+CAROUSEL DESIGN (Images provided in reference):
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│  [Slide 1: Birthday Sale]    [Slide 2: Summer Collection]       │
+│  ┌───────────────────────┐   [Slide 3: Festival Special]       │
+│  │  Birthday SALE        │   [Slide 4: Same-Day Delivery]       │
+│  │  BIGGEST SALE OF      │                                      │
+│  │  THE YEAR             │                                      │
+│  │                       │                                      │
+│  │  FLAT 25% OFF         │                                      │
+│  │  USE CODE: BDAY25     │                                      │
+│  │                       │                                      │
+│  │  LIMITED PERIOD       │                                      │
+│  │                       │                                      │
+│  │  [Models Image]       │                                      │
+│  │  [CTA Button]         │                                      │
+│  └───────────────────────┘                                      │
+│  < [●●●○○] >  (Pagination dots)                               │
+│  Auto-scroll: Every 5 seconds                                   │
+│  Manual swipe on mobile                                         │
+└─────────────────────────────────────────────────────────────────┘
+
+Design Details:
+- Full width on mobile, 90% width on desktop
+- Responsive height (16:9 aspect ratio)
+- Auto-play carousel
+- Previous/Next arrow buttons on desktop
+- Swipe gestures on mobile
+- Pagination dots at bottom
+- Gradient overlay on images for text readability
+3.4 FLASH DISCOUNTS SECTION
+jsx
+┌───────────────────────────────────────────────────────���──────────┐
+│ 🔥 LIMITED TIME FLASH DEALS | ⏱️ Ends in 03:45:22              │
+├──────────────────────────────────────────────────────────────────┤
+│ ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌──────────┐ │
+│ │  [Image]     │ │  [Image]     │ │  [Image]     │ │ [Image] │ │
+│ │              │ │              │ │              │ │         │ │
+│ │ 50% OFF      │ │ 40% OFF      │ │ 60% OFF      │ │ 35%OFF  │ │
+│ │              │ │              │ │              │ │         │ │
+│ │ Product Name │ │ Product Name │ │ Product Name │ │ Product │ │
+│ │ ⭐ 4.5 (89)  │ │ ⭐ 4.2 (120) │ │ ⭐ 4.8 (45)  │ │ ⭐4.1   │ │
+│ │ ₹599 ₹1299   │ │ ₹449 ₹749    │ │ ₹799 ₹1999   │ │₹299₹459│ │
+│ │              │ │              │ │              │ │         │ │
+│ │ [Add to Cart]│ │ [Add to Cart]│ │ [Add to Cart]│ │[Add Cart│ │
+│ └──────────────┘ └──────────────┘ └──────────────┘ └──────────┘ │
+│                                                    [> See More] │
+└──────────────────────────────────────────────────────────────────┘
+
+Features:
+✓ Live countdown timer
+✓ Product images with zoom on hover
+✓ Original & discounted price
+✓ Star ratings & review count
+✓ Add to cart quick action
+✓ Stock indicator "Only 5 left"
+✓ Free shipping badge if applicable
+3.5 TRENDING FOR YOU SECTION (AI-Powered)
+jsx
+┌──────────────────────────────────────────────────────────────────┐
+│ 🔥 TRENDING FOR YOU (Based on your search)                       │
+│ [< Previous] [Horizontal Scroll View] [Next >]                  │
+├──────────────────────────────────────────────────────────────────┤
+│ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐│
+│ │ [Image]  │ │ [Image]  │ │ [Image]  │ │ [Image]  │ │ [Image] ││
+│ │ NEW 🆕   │ │ SALE 🔥  │ │          │ │ TRY-ON🥽 │ │  SAFE   ││
+│ │ ₹799     │ │ ₹349     │ │ ₹499     │ │ ₹899     │ │ ₹699    ││
+│ │ ⭐4.5    │ │ ⭐4.7    │ │ ⭐4.2    │ │ ⭐4.9    │ │ ⭐4.3   ││
+│ │ T-Shirt  │ │ Shorts   │ │ Joggers  │ │ Hoodie   │ │ Shirt  ││
+│ │[Add Cart]│ │[Add Cart]│ │[Add Cart]│ │[Add Cart]│ │[Add]   ││
+│ └──────────┘ └──────────┘ └──────────┘ └──────────┘ └──────────┘│
+│                                                                   │
+│ [View All Trending >]                                            │
+└──────────────────────────────────────────────────────────────────┘
+
+Technical Implementation:
+- Horizontal scroll on mobile (touch swipe)
+- Carousel buttons on desktop
+- AI recommendation engine powered by user behavior
+- Cache trending products every 1 hour
+- Show "New" / "Sale" / "AR Try-On Available" badges
+- Dynamic product loading
+3.6 CATEGORY CARDS SECTION
+jsx
+┌──────────────────────────────────────────────────────────────────┐
+│ SHOP BY CATEGORY                                                 │
+├──────────────────────────────────────────────────────────────────┤
+│ ┌──────────────────────────┐ ┌──────────────────────────┐       │
+│ │                          │ │                          │       │
+│ │   Men's Fashion          │ │   Women's Fashion        │       │
+│ │   [Image]                │ │   [Image]                │       │
+│ │   Explore ▶              │ │   Explore ▶              │       │
+│ │                          │ │                          │       │
+│ └──────────────────────────┘ └──────────────────────────┘       │
+│                                                                   │
+│ ┌──────────────────────────┐ ┌──────────────────────────┐       │
+│ │                          │ │                          │       │
+│ │   Kids Collection        │ │   New Arrivals           │       │
+│ │   [Image]                │ │   [Image]                │       │
+│ │   Explore ▶              │ │   Explore ▶              │       │
+│ │                          │ │                          │       │
+│ └──────────────────────────┘ └──────────────────────────┘       │
+│                                                                   │
+│ ┌──────────────────────────┐ ┌──────────────────────────┐       │
+│ │                          │ │                          │       │
+│ │   Premium Collection     │ │   Seasonal Wear          │       │
+│ │   [Image]                │ │   [Image]                │       │
+│ │   Explore ▶              │ │   Explore ▶              │       │
+│ │                          │ │                          │       │
+│ └──────────────────────────┘ └──────────────────────────┘       │
+└─────────────────────────────────────────────────────────────���────┘
+
+Design Details:
+- 3x2 grid on desktop (6 cards)
+- 2x2 grid on tablet (4 cards)
+- 1 card per row on mobile
+- Large, high-quality images
+- Hover effect: Scale 1.05 + shadow
+- Text overlay with category name & CTA button
+- Responsive padding & aspect ratio
+3.7 BEST SELLERS GRID SECTION
+jsx
+┌──────────────────────────────────────────────────────────────────┐
+│ ⭐ BEST SELLERS (Featured Products)                             │
+│ Showing 12 Most Popular Items This Week                          │
+├──────────────────────────────────────────────────────────────────┤
+│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐│
+│ │  [Image]    │ │  [Image]    │ │  [Image]    │ │  [Image]   ││
+│ │🏷️ SALE 45%  │ │🏷️ SALE 32%  │ │🏷️ NEW 🆕   │ │🏷️ TRENDING││
+│ │             │ │             │ │             │ │            ││
+│ │Premium T-   │ │Casual Shorts│ │Summer Shirt │ │Cotton Tee ││
+│ │Shirt        │ │             │ │             │ │            ││
+│ │             │ │             │ │             │ │            ││
+│ │⭐⭐⭐⭐⭐   │ │⭐⭐⭐⭐☆   │ │⭐⭐⭐⭐⭐   │ │⭐⭐⭐☆☆  ││
+│ │4.8(456)     │ │4.2(189)     │ │4.9(234)     │ │3.8(67)    ││
+│ │₹1299 ₹599   │ │₹899 ₹599    │ │₹799         │ │₹449       ││
+│ │(Save ₹700)  │ │(Save ₹300)  │ │             │ │(Save ₹150)││
+│ │             │ │             │ │             │ │            ││
+│ │🚚 Free Ship │ │📍 2.3 km    │ │🚚 Free Ship │ │📍 5 km   ││
+│ │(Orders >499)│ │nearby       │ │(Orders >499)│ │nearby     ││
+│ │             │ │             │ │             │ │            ││
+│ │[Add Cart]   │ │[Add Cart]   │ │[Add Cart]   │ │[Add Cart] ││
+│ │❤️ Save      │ │❤️ Save      │ │❤️ Save      │ │❤️ Save   ││
+│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘│
+│ [More Products Below - Infinite Scroll / "View All Bestsellers"]│
+└──────────────────────────────────────────────────────────────────┘
+
+Features:
+✓ 4-column grid (desktop 1200px+)
+✓ 3-column grid (tablet 768px-1199px)
+✓ 2-column grid (mobile 481px-767px)
+✓ 1-column grid (ultra-mobile <480px)
+✓ Product image with zoom hover
+✓ Discount percentage & savings amount
+✓ Star rating with review count
+✓ Original & discounted price
+✓ "Free shipping" or "Nearby store" badge
+✓ Quick add to cart button
+✓ Save to wishlist (heart icon)
+✓ Infinite scroll loading more products
+3.8 FEATURED NEARBY RETAILERS SECTION
+jsx
+┌──────────────────────────────────────────────────────────────────┐
+│ 📍 SHOP FROM NEARBY STORES (Same-Day Delivery Available)        │
+│ Based on your location: Sector 12, Faridabad                     │
+├──────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ [Interactive Map View]                                           │
+│ ┌────────────────────────────────────────────────────────────┐  │
+│ │ 🗺️ MAP WITH STORE PINS                                     │  │
+│ │ - Red pins: Premium stores                                 │  │
+│ │ - Blue pins: Regular stores                                │  │
+│ │ - Green pins: Same-day delivery available                  │  │
+│ │                                                             │  │
+│ │ [Current Location Pin]                                      │  │
+│ │ [Store Pin 1] [Store Pin 2] [Store Pin 3]                  │  │
+│ └────────────────────────────────────────────────────────────┘  │
+│                                                                   │
+│ [Store Cards Below Map]                                          │
+│                                                                   │
+│ ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐ │
+│ │ Fashion Hub      │ │ Style Zone       │ │ Trendy Outfits  │ │
+│ │ ⭐⭐⭐⭐⭐        │ │ ⭐⭐⭐⭐☆        │ │ ⭐⭐⭐⭐⭐      │ │
+│ │ 4.7 (245 reviews)│ │ 4.2 (89 reviews) │ │ 4.9 (178 reviews)│ │
+│ │                  │ │                  │ │                  │ │
+│ │ 📍 1.2 km away   │ │ 📍 2.8 km away   │ │ 📍 0.8 km away  │ │
+│ │ 🚚 30 min SDD    │ │ 🚚 45 min SDD    │ │ 🚚 20 min SDD   │ │
+│ │                  │ │                  │ │                  │ │
+│ │ ⏰ Open: 10 AM   │ │ ⏰ Open: 11 AM   │ │ ⏰ Open: 10 AM  │ │
+│ │    Close: 10 PM │ │    Close: 9 PM   │ │    Close: 10 PM│ │
+│ │                  │ │                  │ │                  │ │
+│ │ Verified Seller  │ │ Verified Seller  │ │ Verified Seller│ │
+│ │ ✓ Authentic      │ │ ✓ Authentic      │ │ ✓ Authentic   │ │
+│ │ ✓ Easy Returns   │ │ ✓ Easy Returns   │ │ ✓ Easy Returns│ │
+│ │                  │ │                  │ │                  │ │
+│ │ [View Store]     │ │ [View Store]     │ │ [View Store]   │ │
+│ └──────────────────┘ └──────────────────┘ └──────────────────┘ │
+│                                                                   │
+│ [Explore All Nearby Stores >]                                    │
+└──────────────────────────────────────────────────────────────────┘
+
+Technical Stack:
+- Google Maps API integration
+- Geolocation tracking (with user permission)
+- Real-time store data from database
+- Live inventory sync
+- SDD (Same-Day Delivery) eligibility checker
+- Click to view store details, inventory, reviews
+3.9 CUSTOMER REVIEWS & TESTIMONIALS
+jsx
+┌──────────────────────────────────────────────────────────────────┐
+│ ⭐ WHAT OUR CUSTOMERS SAY                                       │
+│ Trusted by 50,000+ Happy Shoppers                                │
+├──────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ ┌──────────────────────────────────────────────────────────────┐ │
+│ │ [Review Carousel]                                             │ │
+│ │                                                               │ │
+│ │  [< Previous]                                    [Next >]     │ │
+│ │                                                               │ │
+│ │  ┌──────────────────────────────────────────────────────┐   │ │
+│ │  │ "Best Fashion Platform in India!"                   │   │ │
+│ │  │                                                      │   │ │
+│ │  │ ⭐⭐⭐⭐⭐                                           │   │ │
+│ │  │ 5 out of 5 stars                                    │   │ │
+│ │  │                                                      │   │ │
+│ │  │ "The quality is amazing and same-day delivery       │   │ │
+│ │  │ saved my last-minute event! Highly recommend!"      │   │ │
+│ │  │                                                      │   │ │
+│ │  │ - Priya Sharma, Delhi                               │   │ │
+│ │  │ [Profile Pic] Verified Purchase ✓                   │   │ │
+│ │  │                                                      │   │ │
+│ │  │ Purchased: Premium Cotton T-Shirt                   │   │ │
+│ │  │ Purchase Date: 5 days ago                           │   │ │
+│ │  │                                                      │   │ │
+│ │  │ [Helpful (234)] [Not Helpful (12)]                   │   │ │
+│ │  └──────────────────────────────────────────────────────┘   │ │
+│ │                                                               │ │
+│ │  ┌──────────────────────────────────────────────────────┐   │ │
+│ │  │ "Fast delivery & authentic products!"               │   │ │
+│ │  │                                                      │   │ │
+│ │  │ ⭐⭐⭐⭐⭐                                           │   │ │
+│ │  │ 5 out of 5 stars                                    │   │ │
+│ │  │                                                      │   │ │
+│ │  │ "Ordered at 11 AM, received by 3 PM! No quality     │   │ │
+│ │  │ compromise. This is how e-commerce should be!"      │   │ │
+│ │  │                                                      │   │ │
+│ │  │ - Raj Kumar, Bangalore                              │   │ │
+│ │  │ [Profile Pic] Verified Purchase ✓                   │   │ │
+│ │  │                                                      │   │ │
+│ │  │ Purchased: Summer Shorts                            │   │ │
+│ │  │ Purchase Date: 2 days ago                           │   │ │
+│ │  │                                                      │   │ │
+│ │  │ [Helpful (567)] [Not Helpful (23)]                   │   │ │
+│ │  └──────────────────────────────────────────────────────┘   │ │
+│ │                                                               │ │
+│ │  ┌──────────────────────────────────────────────────────┐   │ │
+│ │  │ "Easy returns & great customer support!"            │   │ │
+│ │  │                                                      │   │ │
+│ │  │ ⭐⭐⭐⭐⭐                                           │   │ │
+│ │  │ 5 out of 5 stars                                    │   │ │
+│ │  │                                                      │   │ │
+│ │  │ "Returned a shirt within 10 minutes of order! No    │   │ │
+│ │  │ questions asked. Refund processed instantly."       │   │ │
+│ │  │                                                      │   │ │
+│ │  │ - Amit Patel, Mumbai                                │   │ │
+│ │  │ [Profile Pic] Verified Purchase ✓                   │   │ │
+│ │  │                                                      │   │ │
+│ │  │ Purchased: Casual Shirt                             │   │ │
+│ │  │ Purchase Date: 1 week ago                           │   │ │
+│ │  │                                                      │   │ │
+│ │  │ [Helpful (789)] [Not Helpful (34)]                   │   │ │
+│ │  └─────────────────────────────────────���────────────────┘   │ │
+│ │                                                               │ │
+│ │  [●●○○○] (Pagination dots)                                  │ │
+│ │                                                               │ │
+│ └──────────────────────────────────────────────────────────────┘ │
+│                                                                   │
+│ [Read All Reviews >]                                             │
+└──────────────────────────────────────────────────────────────────┘
+3.10 TRUST BUILDERS SECTION
+jsx
+┌──────────────────────────────────────────────────────────────────┐
+│ WHY SHOP WITH LOCAL FASHION COMMERCE?                            │
+├──────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐ │
+│ │ 🚚 SAME-DAY      │ │ ✓ VERIFIED       │ │ 🔄 30-DAY       │ │
+│ │    DELIVERY      │ │   SELLERS        │ │    EASY RETURNS │ │
+│ │                  │ │                  │ │                  │ │
+│ │ Order before 2PM │ │ All sellers are  │ │ Return within    │ │
+│ │ Get within 6 hrs │ │ verified & rated │ │ 30 days, full    │ │
+│ │                  │ │ by customers     │ │ refund available │ │
+│ └──────────────────┘ └──────────────────┘ └──────────────────┘ │
+│                                                                   │
+│ ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐ │
+│ │ 💯 100%         │ │ 🔒 SECURE        │ │ 📞 24/7         │ │
+│ │    AUTHENTIC    │ │    PAYMENT       │ │    SUPPORT      │ │
+│ │                  │ │                  │ │                  │ │
+│ │ All products are │ │ SSL encrypted    │ │ Chat, Email,     │ │
+│ │ authentic. If    │ │ Multiple payment │ │ Phone support    │ │
+│ │ not, full refund │ │ options available│ │ available        │ │
+│ └──────────────────┘ └──────────────────┘ └──────────────────┘ │
+│                                                                   │
+└──────────────────────────────────────────────────────────────────┘
+3.11 NEWSLETTER SIGNUP SECTION
+jsx
+┌──────────────────────────────────────────────────────────────────┐
+│ 📧 STAY UPDATED WITH EXCLUSIVE DEALS                            │
+│ Get 15% OFF on your first order + Early access to sales         │
+├──────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ [Email Input Field] [Subscribe Button]                           │
+│ "Enter your email"                                               │
+│                                                                   │
+│ ✓ Unsubscribe anytime | No spam, we promise!                    │
+│                                                                   │
+│ 🎁 We'll also send you a ₹500 welcome voucher!                  │
+│                                                                   │
+└──────────────────────────────────────────────────────────────────┘
+3.12 FOOTER SECTION
+jsx
+┌──────────────────────────────────────────────────────────────────┐
+│ FOOTER (Dark Background)                                         │
+├──────────────────────────────────────────────────────────────────┤
+│                                                                   │
+│ Column 1: ABOUT US      Column 2: CUSTOMER SERVICE              │
+│ ├─ About Us            ├─ Contact Us                           │
+│ ├─ Careers             ├─ Returns & Refunds                    │
+│ ├─ Press               ├─ FAQ                                  │
+│ ├─ Blog                ├─ Shipping Info                        │
+│ └─ Sustainability      └─ Order Tracking                       │
+│                                                                   │
+│ Column 3: POLICIES     Column 4: QUICK LINKS                    │
+│ ├─ Privacy Policy      ├─ Men's Fashion                        │
+│ ├─ Terms of Service    ├─ Women's Fashion                      │
+│ ├─ Cookie Policy       ├─ Kids Collection                      │
+│ ├─ Cancellation Policy ├─ New Arrivals                         │
+│ └─ Data Protection     └─ Gift Cards                           │
+│                                                                   │
+│ PAYMENT METHODS ACCEPTED:                                        │
+│ [VISA] [Mastercard] [Amex] [UPI] [Netbanking] [Wallet] [COD]   │
+│                                                                   │
+│ FOLLOW US:                                                       │
+│ [Facebook] [Instagram] [Twitter] [YouTube] [LinkedIn]           │
+│                                                                   │
+│ DOWNLOAD APP:                                                    │
+│ [iOS App Store] [Google Play]                                   │
+│                                                                   │
+│ ©2024 Local Fashion Commerce. All rights reserved.              │
+│ Registered Address: [Address], GST: [GST Number]               │
+│                                                                   │
+└──────────────────────────────────────────────────────────────────┘
